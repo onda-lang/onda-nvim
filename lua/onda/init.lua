@@ -4,6 +4,7 @@ local defaults = {
   exec_path = "onda",
   server_args = {},
   run_args = {},
+  format_on_save = false,
   run_theme = "auto",
 }
 
@@ -274,6 +275,20 @@ function M.start_lsp(bufnr)
   }, { bufnr = bufnr })
 end
 
+local function format_buffer(bufnr)
+  if vim.bo[bufnr].filetype ~= "onda" then
+    notify("Formatting requires an Onda source buffer.", vim.log.levels.ERROR)
+    return
+  end
+  if not ensure_executable(state.opts.exec_path) then
+    return
+  end
+  local ok, message = pcall(require("onda.format"), bufnr, state.opts.exec_path)
+  if not ok then
+    notify("Onda formatting failed: " .. tostring(message), vim.log.levels.ERROR)
+  end
+end
+
 function M.run(opts)
   opts = opts or {}
   local bufnr = opts.bufnr or vim.api.nvim_get_current_buf()
@@ -401,6 +416,19 @@ function M.setup(opts)
       apply_highlights()
     end,
   })
+
+  vim.api.nvim_create_autocmd("BufWritePre", {
+    group = group,
+    callback = function(args)
+      if state.opts.format_on_save and vim.bo[args.buf].filetype == "onda" then
+        format_buffer(args.buf)
+      end
+    end,
+  })
+
+  vim.api.nvim_create_user_command("OndaFormat", function()
+    format_buffer(vim.api.nvim_get_current_buf())
+  end, { desc = "Format the current Onda source" })
 
   vim.api.nvim_create_user_command("OndaRun", function(command)
     M.run(command)

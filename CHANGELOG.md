@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Require Onda 0.9.3 or newer.
+- Format the current source with `:OndaFormat` or enable `format_on_save` in setup.
+
 ## 0.1.0
 
 - Initial versioned release, requiring Onda 0.9.0 and Neovim 0.10 or newer.
