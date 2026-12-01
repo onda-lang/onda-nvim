@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Require Onda 0.9.4 or newer.
+- Add syntax highlighting for `latency` declarations.
+
 ## 0.1.1
 
 - Require Onda 0.9.3 or newer.

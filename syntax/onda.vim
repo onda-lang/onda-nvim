@@ -8,7 +8,7 @@ syn match ondaComment "#.*$"
 syn region ondaString start=+"+ skip=+\\\\\|\\"+ end=+"+
 syn match ondaNumber "\<\d\+\%(\.\d\+\)\?\%([eE][+-]\=\d\+\)\?\>"
 
-syn match ondaSection "^\s*\zs\%(ins\|inputs\|outs\|outputs\|kouts\|params\|kins\|const\|events\|delegates\|tasks\|buffers\|init\|block\|sample\|graph\)\ze\%(\s*<\|\s\+\d\+\|\s*:\|\s*{\|\s\+[A-Za-z_(]\)"
+syn match ondaSection "^\s*\zs\%(ins\|inputs\|outs\|outputs\|kouts\|params\|kins\|const\|events\|delegates\|tasks\|buffers\|init\|block\|sample\|graph\|latency\)\ze\%(\s*<\|\s\+\d\+\|\s*:\|\s*{\|\s\+[A-Za-z_(]\)"
 syn match ondaImportKeyword "^\s*\zs\%(import\|include\)\ze\>"
 syn match ondaImportPath "^\s*import\s\+\zs[A-Za-z_][A-Za-z0-9_]*\%(/[A-Za-z_][A-Za-z0-9_]*\)*"
 

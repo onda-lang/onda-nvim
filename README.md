@@ -8,7 +8,7 @@ Neovim plugin for the [Onda](https://onda-lang.org) audio programming language.
 ## Requirements
 
 - Neovim 0.10 or newer
-- Onda 0.9.3 or newer
+- Onda 0.9.4 or newer
 - an `onda` executable available on `PATH`, or an explicit configured path
 
 ## Install
